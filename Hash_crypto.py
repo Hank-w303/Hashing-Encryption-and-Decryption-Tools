@@ -16,11 +16,14 @@ running = True
 while running:
     menu()
     choice = input("Enter choice (0-5) : ")
-    if choice == 0 :
+    if choice == "0" :
         break
     elif choice == "1":
-        path = input("Enter a path file to hash : ")
-        print("\n Hash of file is : ",hash_file(path))
+        try : 
+            path = input("Enter a path file to hash : ")
+            print("\n Hash of file is : ",hash_file(path))
+        except Exception as e:
+            print("Path not found.")
     elif choice == "2":
         path1 = input("Enter the first path file to hash : ")
         path2 = input("Enter the second path file to hash : ")
